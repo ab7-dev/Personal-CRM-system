@@ -38,7 +38,10 @@ Create a `.env.local` file in the project root:
 ```env
 NEXT_PUBLIC_SUPABASE_URL=your-project-url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
+
+Set `NEXT_PUBLIC_SITE_URL` to the app's public origin in production. Signup confirmation and password recovery links use this value, so add the local URL to your Supabase Auth redirect URL allowlist for development.
 
 In your Supabase project, open the SQL Editor and run [`database/schema.sql`](database/schema.sql). It creates the contacts, interactions, and reminders tables, along with their indexes and row-level-security policies.
 
