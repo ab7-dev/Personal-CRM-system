@@ -13,6 +13,17 @@ interface ReminderFormProps {
   contactName: string;
 }
 
+function getTomorrowDateInputValue() {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+
+  const year = tomorrow.getFullYear();
+  const month = String(tomorrow.getMonth() + 1).padStart(2, '0');
+  const day = String(tomorrow.getDate()).padStart(2, '0');
+
+  return `${year}-${month}-${day}`;
+}
+
 export default function ReminderForm({ isOpen, onClose, onSubmit, contactName }: ReminderFormProps) {
   const {
     register,
@@ -23,7 +34,7 @@ export default function ReminderForm({ isOpen, onClose, onSubmit, contactName }:
     resolver: zodResolver(reminderSchema),
     defaultValues: {
       title: '',
-      dueDate: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().substring(0, 10), // tomorrow
+      dueDate: getTomorrowDateInputValue(),
     },
   });
 
@@ -32,7 +43,7 @@ export default function ReminderForm({ isOpen, onClose, onSubmit, contactName }:
     if (isOpen) {
       reset({
         title: '',
-        dueDate: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().substring(0, 10),
+        dueDate: getTomorrowDateInputValue(),
       });
     }
   }, [isOpen, reset]);
