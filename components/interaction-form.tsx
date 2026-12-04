@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { interactionSchema, InteractionFormValues } from '@/validations';
 import { X } from 'lucide-react';
+import { getDateInputValue } from '@/lib/utils';
 
 interface InteractionFormProps {
   isOpen: boolean;
@@ -24,7 +25,7 @@ export default function InteractionForm({ isOpen, onClose, onSubmit, contactName
     defaultValues: {
       type: 'email',
       description: '',
-      date: new Date().toISOString().substring(0, 10), // today's date
+      date: getDateInputValue(),
       notes: '',
     },
   });
@@ -35,7 +36,7 @@ export default function InteractionForm({ isOpen, onClose, onSubmit, contactName
       reset({
         type: 'email',
         description: '',
-        date: new Date().toISOString().substring(0, 10),
+        date: getDateInputValue(),
         notes: '',
       });
     }

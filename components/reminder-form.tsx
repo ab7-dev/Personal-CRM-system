@@ -5,23 +5,13 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { reminderSchema, ReminderFormValues } from '@/validations';
 import { X } from 'lucide-react';
+import { getDateInputValue } from '@/lib/utils';
 
 interface ReminderFormProps {
   isOpen: boolean;
   onClose: () => void;
   onSubmit: (data: ReminderFormValues) => void;
   contactName: string;
-}
-
-function getTomorrowDateInputValue() {
-  const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
-
-  const year = tomorrow.getFullYear();
-  const month = String(tomorrow.getMonth() + 1).padStart(2, '0');
-  const day = String(tomorrow.getDate()).padStart(2, '0');
-
-  return `${year}-${month}-${day}`;
 }
 
 export default function ReminderForm({ isOpen, onClose, onSubmit, contactName }: ReminderFormProps) {
@@ -34,7 +24,7 @@ export default function ReminderForm({ isOpen, onClose, onSubmit, contactName }:
     resolver: zodResolver(reminderSchema),
     defaultValues: {
       title: '',
-      dueDate: getTomorrowDateInputValue(),
+      dueDate: getDateInputValue(1),
     },
   });
 
@@ -43,7 +33,7 @@ export default function ReminderForm({ isOpen, onClose, onSubmit, contactName }:
     if (isOpen) {
       reset({
         title: '',
-        dueDate: getTomorrowDateInputValue(),
+        dueDate: getDateInputValue(1),
       });
     }
   }, [isOpen, reset]);
