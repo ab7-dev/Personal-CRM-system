@@ -67,32 +67,38 @@ export default function ReminderForm({ isOpen, onClose, onSubmit, contactName }:
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           {/* Title Field */}
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+            <label htmlFor="reminder-title" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
               Reminder Title *
             </label>
             <input
+              id="reminder-title"
               type="text"
+              aria-invalid={!!errors.title}
+              aria-describedby={errors.title ? 'reminder-title-error' : undefined}
               {...register('title')}
               placeholder="e.g. Call to finalize pricing"
               className="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-lg placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-purple-600 focus:border-purple-600 shadow-sm"
             />
             {errors.title && (
-              <p className="mt-1 text-xs text-red-600">{errors.title.message}</p>
+              <p id="reminder-title-error" className="mt-1 text-xs text-red-600">{errors.title.message}</p>
             )}
           </div>
 
           {/* Due Date Picker Field */}
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+            <label htmlFor="reminder-due-date" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
               Due Date *
             </label>
             <input
+              id="reminder-due-date"
               type="date"
+              aria-invalid={!!errors.dueDate}
+              aria-describedby={errors.dueDate ? 'reminder-due-date-error' : undefined}
               {...register('dueDate')}
               className="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-purple-600 focus:border-purple-600 shadow-sm"
             />
             {errors.dueDate && (
-              <p className="mt-1 text-xs text-red-600">{errors.dueDate.message}</p>
+              <p id="reminder-due-date-error" className="mt-1 text-xs text-red-600">{errors.dueDate.message}</p>
             )}
           </div>
 

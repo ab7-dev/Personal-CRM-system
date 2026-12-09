@@ -71,10 +71,13 @@ export default function InteractionForm({ isOpen, onClose, onSubmit, contactName
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           {/* Type Select Field */}
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+            <label htmlFor="interaction-type" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
               Interaction Type *
             </label>
             <select
+              id="interaction-type"
+              aria-invalid={!!errors.type}
+              aria-describedby={errors.type ? 'interaction-type-error' : undefined}
               {...register('type')}
               className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-purple-600 focus:border-purple-600 shadow-sm"
             >
@@ -84,47 +87,54 @@ export default function InteractionForm({ isOpen, onClose, onSubmit, contactName
               <option value="other">Other Touchpoint</option>
             </select>
             {errors.type && (
-              <p className="mt-1 text-xs text-red-600">{errors.type.message}</p>
+              <p id="interaction-type-error" className="mt-1 text-xs text-red-600">{errors.type.message}</p>
             )}
           </div>
 
           {/* Description Field */}
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+            <label htmlFor="interaction-description" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
               Activity Description *
             </label>
             <input
+              id="interaction-description"
               type="text"
+              aria-invalid={!!errors.description}
+              aria-describedby={errors.description ? 'interaction-description-error' : undefined}
               {...register('description')}
               placeholder="e.g. Discussed new API endpoints"
               className="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-lg placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-purple-600 focus:border-purple-600 shadow-sm"
             />
             {errors.description && (
-              <p className="mt-1 text-xs text-red-600">{errors.description.message}</p>
+              <p id="interaction-description-error" className="mt-1 text-xs text-red-600">{errors.description.message}</p>
             )}
           </div>
 
           {/* Date Picker Field */}
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+            <label htmlFor="interaction-date" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
               Date *
             </label>
             <input
+              id="interaction-date"
               type="date"
+              aria-invalid={!!errors.date}
+              aria-describedby={errors.date ? 'interaction-date-error' : undefined}
               {...register('date')}
               className="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-purple-600 focus:border-purple-600 shadow-sm"
             />
             {errors.date && (
-              <p className="mt-1 text-xs text-red-600">{errors.date.message}</p>
+              <p id="interaction-date-error" className="mt-1 text-xs text-red-600">{errors.date.message}</p>
             )}
           </div>
 
           {/* Notes Textarea Field */}
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+            <label htmlFor="interaction-notes" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
               Internal Notes
             </label>
             <textarea
+              id="interaction-notes"
               rows={3}
               {...register('notes')}
               placeholder="Agreed next steps, action items, or remarks..."
