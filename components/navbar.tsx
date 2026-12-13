@@ -22,7 +22,9 @@ interface DueReminder extends Reminder {
 export default function Navbar({ title, actionButton }: NavbarProps) {
   const [dueReminders, setDueReminders] = React.useState<DueReminder[]>([]);
   const [notifOpen, setNotifOpen] = React.useState(false);
+  const [helpOpen, setHelpOpen] = React.useState(false);
   const containerRef = React.useRef<HTMLDivElement>(null);
+  const helpRef = React.useRef<HTMLDivElement>(null);
 
   const loadDueReminders = React.useCallback(async () => {
     const supabase = createClient();
@@ -70,6 +72,9 @@ export default function Navbar({ title, actionButton }: NavbarProps) {
     const handleClickOutside = (e: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setNotifOpen(false);
+      }
+      if (helpRef.current && !helpRef.current.contains(e.target as Node)) {
+        setHelpOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -153,13 +158,52 @@ export default function Navbar({ title, actionButton }: NavbarProps) {
             )}
           </div>
           
-          <Link 
-            href="#" 
-            className="btn-press flex items-center gap-1 px-2.5 py-1 text-xs text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md font-medium border border-transparent"
+          <div
+            className="relative"
+            ref={helpRef}
+            onKeyDown={event => {
+              if (event.key === 'Escape') setHelpOpen(false);
+            }}
           >
-            <HelpCircle className="w-3.5 h-3.5" />
-            <span>Help</span>
-          </Link>
+            <button
+              type="button"
+              aria-expanded={helpOpen}
+              aria-controls="navbar-help-panel"
+              onClick={() => setHelpOpen(open => !open)}
+              className="btn-press flex items-center gap-1 px-2.5 py-1 text-xs text-slate-600 hover:bg-slate-50 hover:text-slate-900 rounded-md font-medium border border-transparent"
+            >
+              <HelpCircle className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Help</span>
+            </button>
+            {helpOpen && (
+              <section
+                id="navbar-help-panel"
+                aria-label="Quick help"
+                className="absolute right-0 top-full z-30 mt-2 w-72 rounded-xl border border-slate-200 bg-white p-4 shadow-xl"
+              >
+                <h2 className="text-xs font-bold text-slate-900">Quick help</h2>
+                <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500">
+                  Open a contact profile to add notes, log interactions, or schedule a follow-up. Use the Reminders tab to review upcoming, overdue, and completed tasks.
+                </p>
+                <div className="mt-3 flex gap-3 border-t border-slate-100 pt-3">
+                  <Link
+                    href="/contacts"
+                    onClick={() => setHelpOpen(false)}
+                    className="text-[11px] font-semibold text-purple-600 hover:text-purple-700"
+                  >
+                    Browse contacts
+                  </Link>
+                  <Link
+                    href="/dashboard?tab=reminders"
+                    onClick={() => setHelpOpen(false)}
+                    className="text-[11px] font-semibold text-purple-600 hover:text-purple-700"
+                  >
+                    View reminders
+                  </Link>
+                </div>
+              </section>
+            )}
+          </div>
         </div>
 
         {/* Vertical divider */}
